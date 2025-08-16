@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Hunger Hub</title>
+    <!-- Include Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Include Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide icons after DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('.tab-btn');
+            const sections = document.querySelectorAll('.tab-section');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active classes
+                    tabs.forEach(t => t.classList.remove('bg-green-100', 'text-green-700'));
+                    sections.forEach(s => s.classList.add('hidden'));
+                    // Add active class to clicked tab
+                    tab.classList.add('bg-green-100', 'text-green-700');
+                    // Show corresponding section
+                    const tabId = tab.dataset.tab;
+                    document.getElementById(tabId).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-green-600 rounded-lg">
+                        <i data-lucide="utensils" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Zero Hunger Hub</h1>
+                        <p class="text-xs text-gray-600">SDG Goal 2: End Hunger</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button class="tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-green-100 text-green-700" data-tab="dashboard">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        Dashboard
+                    </button>
+                    <button class="tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100" data-tab="initiatives">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        Initiatives
+                    </button>
+                    <button class="tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100" data-tab="nutrition">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                        Nutrition
+                    </button>
+                    <button class="tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100" data-tab="sustainability">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                        Sustainability
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="tab-section space-y-8">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-green-600 to-green-700 rounded-2xl p-8 text-white">
+                <div class="max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-4">End Hunger by 2030</h2>
+                    <p class="text-lg mb-6 text-green-100">
+                        Join the global movement to achieve zero hunger. Track progress, support initiatives, 
+                        and help create a world where everyone has access to safe, nutritious, and sufficient food.
+                    </p>
+                    <div class="flex gap-4">
+                        <button class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors">
+                            Start Initiative
+                        </button>
+                        <button class="border border-green-200 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 rounded-lg bg-red-100">
+                                    <i data-lucide="users" class="w-5 h-5 text-red-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">People Hungry</h3>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 mb-1">735M</p>
+                            <p class="text-sm text-gray-600">Worldwide in 2023</p>
+                        </div>
+                        <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                            -2.1%
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 rounded-lg bg-orange-100">
+                                    <i data-lucide="heart" class="w-5 h-5 text-orange-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Children Stunted</h3>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 mb-1">148M</p>
+                            <p class="text-sm text-gray-600">Under age 5</p>
+                        </div>
+                        <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                            -3.4%
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 rounded-lg bg-yellow-100">
+                                    <i data-lucide="globe" class="w-5 h-5 text-yellow-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Food Insecure</h3>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 mb-1">2.4B</p>
+                            <p class="text-sm text-gray-600">Moderate to severe</p>
+                        </div>
+                        <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                            +1.2%
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 rounded-lg bg-blue-100">
+                                    <i data-lucide="utensils" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Food Wasted</h3>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 mb-1">931M</p>
+                            <p class="text-sm text-gray-600">Tons annually</p>
+                        </div>
+                        <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                            -0.8%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region Selector -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                <h3 class="font-semibold text-gray-900 mb-4">Regional Focus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <button class="p-4 rounded-lg border-2 border-green-500 bg-green-50">
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-900">Global</div>
+                            <div class="text-sm text-gray-600">8B</div>
+                        </div>
+                    </button>
+                    <button class="p-4 rounded-lg border-2 border-gray-200 hover:border-gray-300">
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-900">Africa</div>
+                            <div class="text-sm text-gray-600">1.4B</div>
+                        </div>
+                    </button>
+                    <button class="p-4 rounded-lg border-2 border-gray-200 hover:border-gray-300">
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-900">Asia</div>
+                            <div class="text-sm text-gray-600">4.7B</div>
+                        </div>
+                    </button>
+                    <button class="p-4 rounded-lg border-2 border-gray-200 hover:border-gray-300">
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-900">Americas</div>
+                            <div class="text-sm text-gray-600">1B</div>
+                        </div>
+                    </button>
+                    <button class="p-4 rounded-lg border-2 border-gray-200 hover:border-gray-300">
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-900">Europe</div>
+                            <div class="text-sm text-gray-600">750M</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <i data-lucide="plus" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Start New Initiative</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Launch a food security project in your community</p>
+                    <button class="text-green-600 font-medium flex items-center gap-1">
+                        Get Started <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <i data-lucide="search" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Find Local Programs</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Discover hunger relief efforts near you</p>
+                    <button class="text-blue-600 font-medium flex items-center gap-1">
+                        Search Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <i data-lucide="calendar" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Schedule Volunteer</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Join volunteer activities in your area</p>
+                    <button class="text-purple-600 font-medium flex items-center gap-1">
+                        View Calendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Initiatives Section -->
+        <div id="initiatives" class="tab-section space-y-6 hidden">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Active Initiatives</h2>
+                    <p class="text-gray-600">Supporting communities worldwide to end hunger</p>
+                </div>
+                <div class="flex gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                        <input
+                            type="text"
+                            placeholder="Search initiatives..."
+                            class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        />
+                    </div>
+                    <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        New Initiative
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Initiative 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-900 mb-2">Community Food Gardens Initiative</h3>
+                            <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                Kenya, Nairobi
+                            </div>
+                            <p class="text-sm text-gray-700 mb-3">Establishing sustainable community gardens in urban areas to provide fresh produce</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="text-sm">
+                                <span class="font-medium text-gray-900">2,500 families fed</span>
+                                <p class="text-gray-600">Agriculture</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-medium text-gray-900">85%</div>
+                            <div class="text-xs text-gray-600">Funded</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-500" style="width: 85%"></div>
+                    </div>
+                    <button class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2">
+                        Support Initiative
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <!-- Initiative 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-900 mb-2">School Feeding Program</h3>
+                            <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                Bangladesh, Dhaka
+                            </div>
+                            <p class="text-sm text-gray-700 mb-3">Providing nutritious meals to school children to improve learning outcomes</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Expanding</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="text-sm">
+                                <span class="font-medium text-gray-900">15,000 children</span>
+                                <p class="text-gray-600">Nutrition</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-medium text-gray-900">67%</div>
+                            <div class="text-xs text-gray-600">Funded</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-500" style="width: 67%"></div>
+                    </div>
+                    <button class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2">
+                        Support Initiative
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <!-- Initiative 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-900 mb-2">Smart Farming Technology</h3>
+                            <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                India, Punjab
+                            </div>
+                            <p class="text-sm text-gray-700 mb-3">Implementing precision agriculture to increase crop yields sustainably</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">Pilot</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="text-sm">
+                                <span class="font-medium text-gray-900">500 farmers trained</span>
+                                <p class="text-gray-600">Technology</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-medium text-gray-900">92%</div>
+                            <div class="text-xs text-gray-600">Funded</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-500" style="width: 92%"></div>
+                    </div>
+                    <button class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2">
+                        Support Initiative
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <!-- Initiative 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-900 mb-2">Food Waste Reduction Network</h3>
+                            <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                Brazil, São Paulo
+                            </div>
+                            <p class="text-sm text-gray-700 mb-3">Connecting surplus food from restaurants with food banks and communities</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="text-sm">
+                                <span class="font-medium text-gray-900">50 tons saved/month</span>
+                                <p class="text-gray-600">Waste Reduction</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-medium text-gray-900">78%</div>
+                            <div class="text-xs text-gray-600">Funded</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-500" style="width: 78%"></div>
+                    </div>
+                    <button class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2">
+                        Support Initiative
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrition Section -->
+        <div id="nutrition" class="tab-section space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Nutrition Monitoring</h2>
+                <p class="text-gray-600">Track global progress toward adequate nutrition for all</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Nutrition Chart -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Global Nutrition Status</h3>
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-700">Protein</span>
+                                <span class="text-sm text-gray-600">65% of target</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-yellow-500 transition-all duration-500" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-700">Vitamin A</span>
+                                <span class="text-sm text-gray-600">45% of target</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-red-500 transition-all duration-500" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-700">Iron</span>
+                                <span class="text-sm text-gray-600">70% of target</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-yellow-500 transition-all duration-500" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-700">Calories</span>
+                                <span class="text-sm text-gray-600">80% of target</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-green-500 transition-all duration-500" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Nutrition Programs Impact -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Nutrition Programs Impact</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-green-900">School Feeding Programs</div>
+                                <div class="text-sm text-green-700">370M children reached</div>
+                            </div>
+                            <div class="text-2xl font-bold text-green-600">+12%</div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-blue-900">Micronutrient Supplements</div>
+                                <div class="text-sm text-blue-700">2.1B people covered</div>
+                            </div>
+                            <div class="text-2xl font-bold text-blue-600">+8%</div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-orange-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-orange-900">Breastfeeding Support</div>
+                                <div class="text-sm text-orange-700">44% exclusive rate</div>
+                            </div>
+                            <div class="text-2xl font-bold text-orange-600">+3%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sustainability Section -->
+        <div id="sustainability" class="tab-section space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Sustainable Food Systems</h2>
+                <p class="text-gray-600">Building resilient agriculture for food security</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Sustainable Farming</h3>
+                    <div class="flex items-end gap-4 mb-4">
+                        <div class="text-3xl font-bold text-green-600">23%</div>
+                        <div class="text-sm text-gray-600 mb-1">of 100% target</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-500" style="width: 23%"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Food Waste Reduction</h3>
+                    <div class="flex items-end gap-4 mb-4">
+                        <div class="text-3xl font-bold text-green-600">17%</div>
+                        <div class="text-sm text-gray-600 mb-1">of 50% target</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-500" style="width: 34%"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Water Efficiency</h3>
+                    <div class="flex items-end gap-4 mb-4">
+                        <div class="text-3xl font-bold text-green-600">34%</div>
+                        <div class="text-sm text-gray-600 mb-1">of 100% target</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-500" style="width: 34%"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                    <h3 class="font-semibold text-gray-900 mb-4">Biodiversity Protection</h3>
+                    <div class="flex items-end gap-4 mb-4">
+                        <div class="text-3xl font-bold text-green-600">28%</div>
+                        <div class="text-sm text-gray-600 mb-1">of 100% target</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-500" style="width: 28%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                <h3 class="font-semibold text-gray-900 mb-4">Climate-Smart Agriculture</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="leaf" class="w-8 h-8 text-green-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Regenerative Farming</h4>
+                        <p class="text-sm text-gray-600">Practices that restore soil health and biodiversity</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="globe" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Water Conservation</h4>
+                        <p class="text-sm text-gray-600">Efficient irrigation and water management systems</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="target" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Precision Agriculture</h4>
+                        <p class="text-sm text-gray-600">Technology-driven farming for optimal yields</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
